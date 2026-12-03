@@ -1288,10 +1288,10 @@ if (typeof String.prototype.endsWith === 'undefined') {
   initMetadataForClass(Key_0, 'Key', Key_0);
   initMetadataForClass(DescriptorSchemaCache, 'DescriptorSchemaCache', DescriptorSchemaCache);
   initMetadataForClass(DiscriminatorHolder, 'DiscriminatorHolder');
-  initMetadataForClass(StreamingJsonDecoder, 'StreamingJsonDecoder', VOID, AbstractDecoder, [Decoder, CompositeDecoder, AbstractDecoder]);
+  initMetadataForClass(StreamingJsonDecoder, 'StreamingJsonDecoder', VOID, AbstractDecoder, [CompositeDecoder, Decoder, AbstractDecoder]);
   initMetadataForClass(JsonDecoderForUnsignedTypes, 'JsonDecoderForUnsignedTypes', VOID, AbstractDecoder);
-  initMetadataForClass(StreamingJsonEncoder, 'StreamingJsonEncoder', VOID, AbstractEncoder, [CompositeEncoder, Encoder, AbstractEncoder]);
-  initMetadataForClass(AbstractJsonTreeDecoder, 'AbstractJsonTreeDecoder', VOID, NamedValueDecoder, [NamedValueDecoder, Decoder, CompositeDecoder]);
+  initMetadataForClass(StreamingJsonEncoder, 'StreamingJsonEncoder', VOID, AbstractEncoder, [Encoder, CompositeEncoder, AbstractEncoder]);
+  initMetadataForClass(AbstractJsonTreeDecoder, 'AbstractJsonTreeDecoder', VOID, NamedValueDecoder, [NamedValueDecoder, CompositeDecoder, Decoder]);
   initMetadataForClass(JsonTreeDecoder, 'JsonTreeDecoder', VOID, AbstractJsonTreeDecoder);
   initMetadataForClass(JsonTreeListDecoder, 'JsonTreeListDecoder', VOID, AbstractJsonTreeDecoder);
   initMetadataForClass(JsonPrimitiveDecoder, 'JsonPrimitiveDecoder', VOID, AbstractJsonTreeDecoder);
@@ -53205,6 +53205,17 @@ if (typeof String.prototype.endsWith === 'undefined') {
   };
   protoOf(Rechnung).r20 = function (daten, woche, kopf) {
     var bl = this.i2e(daten, kopf);
+    var tmp0_safe_receiver = woche.p1f_1.b2(kopf);
+    var manuell = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.y1x_1;
+    var ausUmsatz = manuell == null ? this.l2e(daten, woche, kopf) : null;
+    var tmp;
+    if (manuell == null) {
+      tmp = ausUmsatz == null ? null : ausUmsatz.v2d_1;
+    } else {
+      tmp = manuell;
+    }
+    var v = tmp;
+    var feiertagSchonDrin = !(ausUmsatz == null);
     var abzug = 0.0;
     var verplant = 0.0;
     // Inline function 'kotlin.collections.mutableListOf' call
@@ -53216,43 +53227,35 @@ if (typeof String.prototype.endsWith === 'undefined') {
       $l$loop: while (_iterator__ex2g4s_0.h()) {
         var ma = _iterator__ex2g4s_0.i();
         var t = this.h26(daten, woche, ma);
-        var tmp = verplant;
+        var tmp_0 = verplant;
         // Inline function 'kotlin.collections.sumOf' call
         var sum = 0;
         var tmp0_iterator = t.g();
         while (tmp0_iterator.h()) {
           var element = tmp0_iterator.i();
-          var tmp_0 = sum;
+          var tmp_1 = sum;
           // Inline function 'de.micha.dienstplan.core.Rechnung.vorgabe.<anonymous>' call
-          sum = tmp_0 + element.u21_1;
+          sum = tmp_1 + element.u21_1;
         }
-        verplant = tmp + sum;
+        verplant = tmp_0 + sum;
         if (ma.g1p())
           continue $l$loop;
         var _iterator__ex2g4s_1 = t.g();
-        while (_iterator__ex2g4s_1.h()) {
+        $l$loop_0: while (_iterator__ex2g4s_1.h()) {
           var tg = _iterator__ex2g4s_1.i();
           if (tg.y21_1 > 0) {
+            if (feiertagSchonDrin && !(tg.z21_1 == null))
+              continue $l$loop_0;
             abzug = abzug + tg.y21_1;
             // Inline function 'kotlin.collections.plusAssign' call
-            var tmp0_safe_receiver = firstOrNull(tg.f21_1);
-            var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.o2e_1;
-            var element_0 = ma.b1o_1 + ': ' + (tmp1_elvis_lhs == null ? 'FT' : tmp1_elvis_lhs) + ' ' + tg.d21_1.l1g_1 + '.' + tg.d21_1.k1g_1 + '. \u2212' + Zeit_getInstance().m1n(tg.y21_1);
+            var tmp3_safe_receiver = firstOrNull(tg.f21_1);
+            var tmp4_elvis_lhs = tmp3_safe_receiver == null ? null : tmp3_safe_receiver.o2e_1;
+            var element_0 = ma.b1o_1 + ': ' + (tmp4_elvis_lhs == null ? 'FT' : tmp4_elvis_lhs) + ' ' + tg.d21_1.l1g_1 + '.' + tg.d21_1.k1g_1 + '. \u2212' + Zeit_getInstance().m1n(tg.y21_1);
             liste.e(element_0);
           }
         }
       }
     }
-    var tmp2_safe_receiver = woche.p1f_1.b2(kopf);
-    var manuell = tmp2_safe_receiver == null ? null : tmp2_safe_receiver.y1x_1;
-    var ausUmsatz = manuell == null ? this.l2e(daten, woche, kopf) : null;
-    var tmp_1;
-    if (manuell == null) {
-      tmp_1 = ausUmsatz == null ? null : ausUmsatz.v2d_1;
-    } else {
-      tmp_1 = manuell;
-    }
-    var v = tmp_1;
     var tmp_2 = abzug;
     return new Vorgabe(v, tmp_2, v == null ? null : v - abzug, verplant, liste, ausUmsatz);
   };
