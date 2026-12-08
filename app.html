@@ -803,12 +803,6 @@ if (typeof Math.clz32 === 'undefined') {
     };
   }(Math.log, Math.LN2);
 }
-if (typeof String.prototype.startsWith === 'undefined') {
-  Object.defineProperty(String.prototype, 'startsWith', {value: function (searchString, position) {
-    position = position || 0;
-    return this.lastIndexOf(searchString, position) === position;
-  }});
-}
 if (typeof String.prototype.endsWith === 'undefined') {
   Object.defineProperty(String.prototype, 'endsWith', {value: function (searchString, position) {
     var subjectString = this.toString();
@@ -818,6 +812,12 @@ if (typeof String.prototype.endsWith === 'undefined') {
     position -= searchString.length;
     var lastIndex = subjectString.indexOf(searchString, position);
     return lastIndex !== -1 && lastIndex === position;
+  }});
+}
+if (typeof String.prototype.startsWith === 'undefined') {
+  Object.defineProperty(String.prototype, 'startsWith', {value: function (searchString, position) {
+    position = position || 0;
+    return this.lastIndexOf(searchString, position) === position;
   }});
 }
 //endregion
@@ -874,20 +874,20 @@ if (typeof String.prototype.endsWith === 'undefined') {
   initMetadataForClass(AbstractMutableList, 'AbstractMutableList', VOID, AbstractMutableCollection, [AbstractMutableCollection, KtList, Collection]);
   initMetadataForClass(AbstractMap, 'AbstractMap', VOID, VOID, [KtMap]);
   initMetadataForClass(AbstractMutableMap, 'AbstractMutableMap', VOID, AbstractMap, [AbstractMap, KtMutableMap]);
-  initMetadataForClass(AbstractMutableSet, 'AbstractMutableSet', VOID, AbstractMutableCollection, [AbstractMutableCollection, KtSet, Collection]);
+  initMetadataForClass(AbstractMutableSet, 'AbstractMutableSet', VOID, AbstractMutableCollection, [AbstractMutableCollection, Collection, KtSet]);
   initMetadataForCompanion(Companion_2);
   initMetadataForInterface(RandomAccess, 'RandomAccess');
   initMetadataForClass(ArrayList, 'ArrayList', ArrayList_init_$Create$, AbstractMutableList, [AbstractMutableList, KtList, Collection, RandomAccess]);
   initMetadataForClass(HashMap, 'HashMap', HashMap_init_$Create$, AbstractMutableMap, [AbstractMutableMap, KtMutableMap]);
-  initMetadataForClass(HashMapKeys, 'HashMapKeys', VOID, AbstractMutableSet, [KtSet, Collection, AbstractMutableSet]);
+  initMetadataForClass(HashMapKeys, 'HashMapKeys', VOID, AbstractMutableSet, [Collection, KtSet, AbstractMutableSet]);
   initMetadataForClass(HashMapValues, 'HashMapValues', VOID, AbstractMutableCollection, [Collection, AbstractMutableCollection]);
-  initMetadataForClass(HashMapEntrySetBase, 'HashMapEntrySetBase', VOID, AbstractMutableSet, [KtSet, Collection, AbstractMutableSet]);
+  initMetadataForClass(HashMapEntrySetBase, 'HashMapEntrySetBase', VOID, AbstractMutableSet, [Collection, KtSet, AbstractMutableSet]);
   initMetadataForClass(HashMapEntrySet, 'HashMapEntrySet', VOID, HashMapEntrySetBase);
   initMetadataForClass(HashMapKeysDefault$iterator$1);
   initMetadataForClass(HashMapKeysDefault, 'HashMapKeysDefault', VOID, AbstractMutableSet);
   initMetadataForClass(HashMapValuesDefault$iterator$1);
   initMetadataForClass(HashMapValuesDefault, 'HashMapValuesDefault', VOID, AbstractMutableCollection);
-  initMetadataForClass(HashSet, 'HashSet', HashSet_init_$Create$, AbstractMutableSet, [AbstractMutableSet, KtSet, Collection]);
+  initMetadataForClass(HashSet, 'HashSet', HashSet_init_$Create$, AbstractMutableSet, [AbstractMutableSet, Collection, KtSet]);
   initMetadataForCompanion(Companion_3);
   initMetadataForClass(Itr, 'Itr');
   initMetadataForClass(KeysItr, 'KeysItr', VOID, Itr);
@@ -933,7 +933,7 @@ if (typeof String.prototype.endsWith === 'undefined') {
   initMetadataForInterface(InternalMap, 'InternalMap');
   initMetadataForClass(InternalHashMap, 'InternalHashMap', InternalHashMap_init_$Create$, VOID, [InternalMap]);
   initMetadataForClass(LinkedHashMap, 'LinkedHashMap', LinkedHashMap_init_$Create$, HashMap, [HashMap, KtMutableMap]);
-  initMetadataForClass(LinkedHashSet, 'LinkedHashSet', LinkedHashSet_init_$Create$, HashSet, [HashSet, KtSet, Collection]);
+  initMetadataForClass(LinkedHashSet, 'LinkedHashSet', LinkedHashSet_init_$Create$, HashSet, [HashSet, Collection, KtSet]);
   initMetadataForInterface(Continuation, 'Continuation');
   initMetadataForClass(InterceptedCoroutine, 'InterceptedCoroutine', VOID, VOID, [Continuation]);
   initMetadataForClass(CoroutineImpl, 'CoroutineImpl', VOID, InterceptedCoroutine, [InterceptedCoroutine, Continuation]);
@@ -1290,7 +1290,7 @@ if (typeof String.prototype.endsWith === 'undefined') {
   initMetadataForClass(DiscriminatorHolder, 'DiscriminatorHolder');
   initMetadataForClass(StreamingJsonDecoder, 'StreamingJsonDecoder', VOID, AbstractDecoder, [CompositeDecoder, Decoder, AbstractDecoder]);
   initMetadataForClass(JsonDecoderForUnsignedTypes, 'JsonDecoderForUnsignedTypes', VOID, AbstractDecoder);
-  initMetadataForClass(StreamingJsonEncoder, 'StreamingJsonEncoder', VOID, AbstractEncoder, [Encoder, CompositeEncoder, AbstractEncoder]);
+  initMetadataForClass(StreamingJsonEncoder, 'StreamingJsonEncoder', VOID, AbstractEncoder, [CompositeEncoder, Encoder, AbstractEncoder]);
   initMetadataForClass(AbstractJsonTreeDecoder, 'AbstractJsonTreeDecoder', VOID, NamedValueDecoder, [NamedValueDecoder, CompositeDecoder, Decoder]);
   initMetadataForClass(JsonTreeDecoder, 'JsonTreeDecoder', VOID, AbstractJsonTreeDecoder);
   initMetadataForClass(JsonTreeListDecoder, 'JsonTreeListDecoder', VOID, AbstractJsonTreeDecoder);
@@ -52261,13 +52261,15 @@ if (typeof String.prototype.endsWith === 'undefined') {
     var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.g1l_1;
     var land = tmp1_elvis_lhs == null ? Land_ST_getInstance() : tmp1_elvis_lhs;
     var e = woche.b1y(ma.b1o_1, tagIdx);
-    var z1 = e.c1y_1;
-    if (isBlank(z1) && isBlank(e.d1y_1) && daten.u26(ma.b1o_1, d) && tagIdx < 6)
+    var istFt = !(Vorgaben_getInstance().i1q(d, land) == null);
+    var z1 = tagRoh$ohneUrlaubAmFt(istFt, e.c1y_1);
+    var z2 = tagRoh$ohneUrlaubAmFt(istFt, e.d1y_1);
+    if (isBlank(z1) && isBlank(z2) && daten.u26(ma.b1o_1, d) && tagIdx < 6 && !istFt)
       z1 = 'U';
-    if (isBlank(z1) && isBlank(e.d1y_1) && woche.w1f_1.r(ma.b1o_1) && tagIdx < 5)
+    if (isBlank(z1) && isBlank(z2) && woche.w1f_1.r(ma.b1o_1) && tagIdx < 5)
       z1 = 'BS';
     var block = $this.s2d(daten, woche, ma);
-    var zeilen = Zeit_getInstance().f1z(z1, e.d1y_1);
+    var zeilen = Zeit_getInstance().f1z(z1, z2);
     var tmp = Zeit_getInstance();
     // Inline function 'kotlin.collections.mapNotNull' call
     // Inline function 'kotlin.collections.mapNotNullTo' call
@@ -52766,6 +52768,23 @@ if (typeof String.prototype.endsWith === 'undefined') {
   protoOf(sam$kotlin_Comparator$0_25).hashCode = function () {
     return hashCode(this.f3());
   };
+  function tagRoh$ohneUrlaubAmFt(istFt, z) {
+    var tmp;
+    var tmp_0;
+    if (istFt) {
+      // Inline function 'kotlin.text.trim' call
+      var tmp$ret$0 = toString_1(trim(isCharSequence(z) ? z : THROW_CCE()));
+      tmp_0 = equals_0(tmp$ret$0, 'U', true);
+    } else {
+      tmp_0 = false;
+    }
+    if (tmp_0) {
+      tmp = '';
+    } else {
+      tmp = z;
+    }
+    return tmp;
+  }
   function vertretung$intervalle(tage, m) {
     // Inline function 'kotlin.collections.map' call
     // Inline function 'kotlin.collections.filter' call
@@ -56550,19 +56569,29 @@ if (typeof String.prototype.endsWith === 'undefined') {
           var e = element_0.y1();
           var tmp_0;
           var tmp_1;
+          var tmp_2;
           // Inline function 'kotlin.text.trim' call
           var this_0 = e.c1y_1;
           var tmp$ret$6 = toString_1(trim(isCharSequence(this_0) ? this_0 : THROW_CCE()));
           if (equals_0(tmp$ret$6, 'U', true)) {
-            tmp_1 = true;
+            tmp_2 = true;
           } else {
             // Inline function 'kotlin.text.trim' call
             var this_1 = e.d1y_1;
             var tmp$ret$7 = toString_1(trim(isCharSequence(this_1) ? this_1 : THROW_CCE()));
-            tmp_1 = equals_0(tmp$ret$7, 'U', true);
+            tmp_2 = equals_0(tmp$ret$7, 'U', true);
+          }
+          if (tmp_2) {
+            tmp_1 = !daten.u26(id, woche.q1y(t));
+          } else {
+            tmp_1 = false;
           }
           if (tmp_1) {
-            tmp_0 = !daten.u26(id, woche.q1y(t));
+            var tmp_3 = Vorgaben_getInstance();
+            var tmp_4 = woche.q1y(t);
+            var tmp0_safe_receiver = daten.g1h_1;
+            var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.g1l_1;
+            tmp_0 = tmp_3.i1q(tmp_4, tmp1_elvis_lhs == null ? Land_ST_getInstance() : tmp1_elvis_lhs) == null;
           } else {
             tmp_0 = false;
           }
@@ -61569,50 +61598,66 @@ if (typeof String.prototype.endsWith === 'undefined') {
             }
             var lage = tmp_30;
             var tmp_31;
-            // Inline function 'kotlin.text.isNotBlank' call
-            var this_10 = e.c1y_1;
-            if (!isBlank(this_10)) {
-              tmp_31 = e.c1y_1;
+            if (!(tg.f22_1 == null)) {
+              // Inline function 'kotlin.text.trim' call
+              var this_10 = e.c1y_1;
+              var tmp$ret$63 = toString_1(trim(isCharSequence(this_10) ? this_10 : THROW_CCE()));
+              tmp_31 = equals_0(tmp$ret$63, 'U', true);
             } else {
-              if (tg.j21_1.r(Code_U_getInstance())) {
-                tmp_31 = 'U';
-              } else {
-                if (tg.j21_1.r(Code_BS_getInstance())) {
-                  tmp_31 = 'BS';
-                } else {
-                  if (!(tg.f22_1 == null) && tg.i21_1.l()) {
-                    tmp_31 = 'FT';
-                  } else {
-                    tmp_31 = '';
-                  }
-                }
-              }
+              tmp_31 = false;
             }
-            var z1 = tmp_31;
+            var uAmFt = tmp_31;
             var tmp_32;
             var tmp_33;
-            if (!(e.j1y_1 == null)) {
-              // Inline function 'kotlin.text.isNotBlank' call
-              var this_11 = e.c1y_1;
-              tmp_33 = !isBlank(this_11);
+            // Inline function 'kotlin.text.isNotBlank' call
+            var this_11 = e.c1y_1;
+            if (!isBlank(this_11)) {
+              tmp_33 = !uAmFt;
             } else {
               tmp_33 = false;
             }
             if (tmp_33) {
-              // Inline function 'kotlin.text.isNotBlank' call
-              var this_12 = e.d1y_1;
-              tmp_32 = !isBlank(this_12);
+              tmp_32 = e.c1y_1;
             } else {
-              tmp_32 = false;
+              if (tg.j21_1.r(Code_U_getInstance())) {
+                tmp_32 = 'U';
+              } else {
+                if (tg.j21_1.r(Code_BS_getInstance())) {
+                  tmp_32 = 'BS';
+                } else {
+                  if (!(tg.f22_1 == null) && tg.i21_1.l()) {
+                    tmp_32 = 'FT';
+                  } else {
+                    tmp_32 = '';
+                  }
+                }
+              }
             }
-            var geteilt = tmp_32;
+            var z1 = tmp_32;
+            var tmp_34;
+            var tmp_35;
+            if (!(e.j1y_1 == null)) {
+              // Inline function 'kotlin.text.isNotBlank' call
+              var this_12 = e.c1y_1;
+              tmp_35 = !isBlank(this_12);
+            } else {
+              tmp_35 = false;
+            }
+            if (tmp_35) {
+              // Inline function 'kotlin.text.isNotBlank' call
+              var this_13 = e.d1y_1;
+              tmp_34 = !isBlank(this_13);
+            } else {
+              tmp_34 = false;
+            }
+            var geteilt = tmp_34;
             if (!(e.j1y_1 == null)) {
               // Inline function 'kotlin.text.ifBlank' call
               // Inline function 'kotlin.collections.filter' call
               // Inline function 'kotlin.collections.filterTo' call
-              var this_13 = listOf_0([e.j1y_1.c1y_1, e.j1y_1.d1y_1]);
+              var this_14 = listOf_0([e.j1y_1.c1y_1, e.j1y_1.d1y_1]);
               var destination_3 = ArrayList_init_$Create$();
-              var tmp0_iterator_11 = this_13.g();
+              var tmp0_iterator_11 = this_14.g();
               while (tmp0_iterator_11.h()) {
                 var element_14 = tmp0_iterator_11.i();
                 // Inline function 'de.micha.dienstplan.PlanZeichnung.seite.<anonymous>' call
@@ -61621,38 +61666,38 @@ if (typeof String.prototype.endsWith === 'undefined') {
                   destination_3.e(element_14);
                 }
               }
-              var this_14 = joinToString_0(destination_3, ' / ');
+              var this_15 = joinToString_0(destination_3, ' / ');
               // Inline function 'kotlin.contracts.contract' call
-              var tmp_34;
-              if (isBlank(this_14)) {
+              var tmp_36;
+              if (isBlank(this_15)) {
                 // Inline function 'de.micha.dienstplan.PlanZeichnung.seite.<anonymous>' call
-                tmp_34 = '\u2013';
+                tmp_36 = '\u2013';
               } else {
-                tmp_34 = this_14;
+                tmp_36 = this_15;
               }
-              var alt = tmp_34;
+              var alt = tmp_36;
               var pg = p$default(this, 7.0, VOID, Color_getInstance().p1c_1);
               var w = text$default(this, c, zeit(this, alt, zeitB, pg), x_2, y0 + rh - 3, zeitB, pg);
-              var tmp_35 = x_2 + (zeitB - w) / 2;
-              var tmp_36 = y0 + rh - 5;
-              var tmp_37 = x_2 + (zeitB + w) / 2;
+              var tmp_37 = x_2 + (zeitB - w) / 2;
               var tmp_38 = y0 + rh - 5;
+              var tmp_39 = x_2 + (zeitB + w) / 2;
+              var tmp_40 = y0 + rh - 5;
               // Inline function 'kotlin.apply' call
-              var this_15 = new Paint();
+              var this_16 = new Paint();
               // Inline function 'kotlin.contracts.contract' call
               // Inline function 'de.micha.dienstplan.PlanZeichnung.seite.<anonymous>' call
-              this_15.h1d_1 = Color_getInstance().s1c_1;
-              this_15.j1d_1 = 0.8;
-              c.b1e(tmp_35, tmp_36, tmp_37, tmp_38, this_15);
+              this_16.h1d_1 = Color_getInstance().s1c_1;
+              this_16.j1d_1 = 0.8;
+              c.b1e(tmp_37, tmp_38, tmp_39, tmp_40, this_16);
               if (geteilt) {
                 text$default(this, c, zeit(this, z1, zeitB, ink), x_2, y0 + 2 * rh - 3, zeitB, ink);
                 text$default(this, c, zeit(this, e.d1y_1, zeitB, ink), x_2, y0 + 3 * rh - 3, zeitB, ink);
               } else {
                 // Inline function 'kotlin.collections.filter' call
                 // Inline function 'kotlin.collections.filterTo' call
-                var this_16 = listOf_0([z1, e.d1y_1]);
+                var this_17 = listOf_0([z1, e.d1y_1]);
                 var destination_4 = ArrayList_init_$Create$();
-                var tmp0_iterator_12 = this_16.g();
+                var tmp0_iterator_12 = this_17.g();
                 while (tmp0_iterator_12.h()) {
                   var element_15 = tmp0_iterator_12.i();
                   // Inline function 'de.micha.dienstplan.PlanZeichnung.seite.<anonymous>' call
@@ -61703,7 +61748,7 @@ if (typeof String.prototype.endsWith === 'undefined') {
               if (arbeit > 0) {
                 text$default(this, c, Zeit_getInstance().n1n(arbeit), sx, y0 + 2 * rh - 3, sw, sp);
               }
-              var tmp$ret$80;
+              var tmp$ret$81;
               $l$block_5: {
                 // Inline function 'kotlin.collections.firstOrNull' call
                 var progression = get_indices_1(zs);
@@ -61722,14 +61767,14 @@ if (typeof String.prototype.endsWith === 'undefined') {
                     // Inline function 'de.micha.dienstplan.PlanZeichnung.seite.<anonymous>.<anonymous>' call
                     var a_0 = tmp1_safe_receiver_0 == null ? null : tmp1_safe_receiver_0.m1z_1;
                     if (equals(a_0, Art_PUTZ_getInstance()) || equals(a_0, Art_BR_getInstance()) || equals(a_0, Art_IV_getInstance()) || equals(a_0, Art_FG_getInstance()) || equals(a_0, Art_MHD_getInstance())) {
-                      tmp$ret$80 = element_16;
+                      tmp$ret$81 = element_16;
                       break $l$block_5;
                     }
                   }
                    while (!(element_16 === last_0));
-                tmp$ret$80 = null;
+                tmp$ret$81 = null;
               }
-              var extra = tmp$ret$80;
+              var extra = tmp$ret$81;
               if (!(extra == null)) {
                 seite$zeileStd(zs, c, sx, sw, rh, tg, geteilt, sp, extra, y0 + 3 * rh);
                 pause2Belegt = true;
@@ -61745,14 +61790,14 @@ if (typeof String.prototype.endsWith === 'undefined') {
                   if (equals(lage, Lage_ZWISCHEN_getInstance())) {
                     seite$zeileStd(zs, c, sx, sw, rh, tg, geteilt, sp, 0, y0 + rh);
                   } else {
-                    var tmp_39;
+                    var tmp_41;
                     if (geteilt) {
                       // Inline function 'kotlin.collections.isNotEmpty' call
-                      tmp_39 = !tg.i21_1.l();
+                      tmp_41 = !tg.i21_1.l();
                     } else {
-                      tmp_39 = false;
+                      tmp_41 = false;
                     }
-                    if (tmp_39) {
+                    if (tmp_41) {
                       seite$zeileStd(zs, c, sx, sw, rh, tg, geteilt, sp, 0, y0 + rh);
                       seite$zeileStd(zs, c, sx, sw, rh, tg, geteilt, sp, 1, y0 + 2 * rh);
                     } else {
@@ -61776,26 +61821,26 @@ if (typeof String.prototype.endsWith === 'undefined') {
             var tmp0_iterator_13 = pj.g();
             while (tmp0_iterator_13.h()) {
               var element_17 = tmp0_iterator_13.i();
-              var tmp_40 = sum_2;
+              var tmp_42 = sum_2;
               // Inline function 'de.micha.dienstplan.PlanZeichnung.seite.<anonymous>' call
-              sum_2 = tmp_40 + (element_17 == null ? 0.0 : element_17);
+              sum_2 = tmp_42 + (element_17 == null ? 0.0 : element_17);
             }
             var zugeordnet = sum_2;
             if (geteilt && vm == null && !(m_1.f1w() && tg.o21_1 > 0 && !ferien)) {
               if (tg.l21_1 > 0) {
                 text$default(this, c, Zeit_getInstance().n1n(tg.l21_1), sx, y0 + 4 * rh - 3, sw, sp);
               } else {
-                var tmp$ret$85;
+                var tmp$ret$86;
                 $l$block_7: {
                   // Inline function 'kotlin.collections.any' call
-                  var tmp_41;
+                  var tmp_43;
                   if (isInterface(pj, Collection)) {
-                    tmp_41 = pj.l();
+                    tmp_43 = pj.l();
                   } else {
-                    tmp_41 = false;
+                    tmp_43 = false;
                   }
-                  if (tmp_41) {
-                    tmp$ret$85 = false;
+                  if (tmp_43) {
+                    tmp$ret$86 = false;
                     break $l$block_7;
                   }
                   var tmp0_iterator_14 = pj.g();
@@ -61803,13 +61848,13 @@ if (typeof String.prototype.endsWith === 'undefined') {
                     var element_18 = tmp0_iterator_14.i();
                     // Inline function 'de.micha.dienstplan.PlanZeichnung.seite.<anonymous>' call
                     if (element_18 === 0.0) {
-                      tmp$ret$85 = true;
+                      tmp$ret$86 = true;
                       break $l$block_7;
                     }
                   }
-                  tmp$ret$85 = false;
+                  tmp$ret$86 = false;
                 }
-                if (tmp$ret$85) {
+                if (tmp$ret$86) {
                   ohnePause(this, c, sx + sw / 2, y0 + 3 * rh, rh);
                 }
               }
@@ -61870,18 +61915,18 @@ if (typeof String.prototype.endsWith === 'undefined') {
             else {
               // Inline function 'kotlin.let' call
               // Inline function 'kotlin.contracts.contract' call
-              var tmp_42 = x_2 + 1.0;
-              var tmp_43 = y0 + 1.0;
-              var tmp_44 = x_2 + spB - 1.0;
-              var tmp_45 = y0 + 4 * rh - 1.0;
+              var tmp_44 = x_2 + 1.0;
+              var tmp_45 = y0 + 1.0;
+              var tmp_46 = x_2 + spB - 1.0;
+              var tmp_47 = y0 + 4 * rh - 1.0;
               // Inline function 'kotlin.apply' call
-              var this_17 = new Paint();
+              var this_18 = new Paint();
               // Inline function 'kotlin.contracts.contract' call
               // Inline function 'de.micha.dienstplan.PlanZeichnung.seite.<anonymous>.<anonymous>' call
-              this_17.h1d_1 = tmp18_safe_receiver;
-              this_17.j1d_1 = 1.6;
-              this_17.k1d_1 = Style_STROKE_getInstance();
-              c.a1e(tmp_42, tmp_43, tmp_44, tmp_45, this_17);
+              this_18.h1d_1 = tmp18_safe_receiver;
+              this_18.j1d_1 = 1.6;
+              this_18.k1d_1 = Style_STROKE_getInstance();
+              c.a1e(tmp_44, tmp_45, tmp_46, tmp_47, this_18);
             }
           }
            while (inductionVariable_4 < anzahl);
@@ -61903,8 +61948,8 @@ if (typeof String.prototype.endsWith === 'undefined') {
     while (tmp0_iterator_17.h()) {
       var element_19 = tmp0_iterator_17.i();
       // Inline function 'de.micha.dienstplan.PlanZeichnung.seite.<anonymous>' call
-      var tmp$ret$91 = Rechnung_getInstance().b28(daten, woche, element_19);
-      result_1.f2(element_19, tmp$ret$91);
+      var tmp$ret$92 = Rechnung_getInstance().b28(daten, woche, element_19);
+      result_1.f2(element_19, tmp$ret$92);
     }
     var summen = result_1;
     // Inline function 'kotlin.collections.filterKeys' call
@@ -61925,9 +61970,9 @@ if (typeof String.prototype.endsWith === 'undefined') {
     var tmp0_iterator_19 = mehrSpalten.d2().g();
     while (tmp0_iterator_19.h()) {
       var element_20 = tmp0_iterator_19.i();
-      var tmp_46 = sum_3;
+      var tmp_48 = sum_3;
       // Inline function 'de.micha.dienstplan.PlanZeichnung.seite.<anonymous>' call
-      sum_3 = tmp_46 + element_20.x27_1;
+      sum_3 = tmp_48 + element_20.x27_1;
     }
     var mehrGesamt = sum_3;
     // Inline function 'kotlin.collections.sumOf' call
@@ -61946,9 +61991,9 @@ if (typeof String.prototype.endsWith === 'undefined') {
     var tmp0_iterator_21 = result_3.d2().g();
     while (tmp0_iterator_21.h()) {
       var element_21 = tmp0_iterator_21.i();
-      var tmp_47 = sum_4;
+      var tmp_49 = sum_4;
       // Inline function 'de.micha.dienstplan.PlanZeichnung.seite.<anonymous>' call
-      sum_4 = tmp_47 + element_21.x27_1;
+      sum_4 = tmp_49 + element_21.x27_1;
     }
     var mehrEndstufe = sum_4;
     var sumZeilen = listOf_0(['Gesamtstunden:', 'Stunden umkreist (P / BR / IV / FG / Azubi):', 'Mehr- / Minderarbeit:']);
@@ -61975,13 +62020,13 @@ if (typeof String.prototype.endsWith === 'undefined') {
           var x_3 = links + labelB + s_3 * spB;
           c.a1e(x_3, y, x_3 + spB, y + h_0, this.u1x_1);
           var tmp19_elvis_lhs = getOrNull_0(spalten, s_3);
-          var tmp_48;
+          var tmp_50;
           if (tmp19_elvis_lhs == null) {
             continue $l$loop_2;
           } else {
-            tmp_48 = tmp19_elvis_lhs;
+            tmp_50 = tmp19_elvis_lhs;
           }
-          var m_2 = tmp_48;
+          var m_2 = tmp_50;
           var su = ensureNotNull(summen.b2(m_2));
           switch (zi_0) {
             case 0:
@@ -62015,29 +62060,29 @@ if (typeof String.prototype.endsWith === 'undefined') {
         c.a1e(rechts - gesamtB, y, rechts, y + h_0, this.u1x_1);
         switch (zi_0) {
           case 0:
-            var tmp_49 = Zeit_getInstance();
+            var tmp_51 = Zeit_getInstance();
             // Inline function 'kotlin.collections.sumOf' call
 
             var sum_5 = 0;
             var tmp0_iterator_22 = gesamtRechnung.d2().g();
             while (tmp0_iterator_22.h()) {
               var element_22 = tmp0_iterator_22.i();
-              var tmp_50 = sum_5;
+              var tmp_52 = sum_5;
               // Inline function 'de.micha.dienstplan.PlanZeichnung.seite.<anonymous>' call
               // Inline function 'kotlin.collections.sumOf' call
               var sum_6 = 0;
               var tmp0_iterator_23 = element_22.g();
               while (tmp0_iterator_23.h()) {
                 var element_23 = tmp0_iterator_23.i();
-                var tmp_51 = sum_6;
+                var tmp_53 = sum_6;
                 // Inline function 'de.micha.dienstplan.PlanZeichnung.seite.<anonymous>.<anonymous>' call
-                sum_6 = tmp_51 + element_23.a22_1;
+                sum_6 = tmp_53 + element_23.a22_1;
               }
-              sum_5 = tmp_50 + sum_6;
+              sum_5 = tmp_52 + sum_6;
             }
 
-            var tmp$ret$107 = sum_5;
-            text$default(this, c, tmp_49.n1n(tmp$ret$107), rechts - gesamtB, y + h_0 - 4, gesamtB, p$default(this, 10.5, true));
+            var tmp$ret$108 = sum_5;
+            text$default(this, c, tmp_51.n1n(tmp$ret$108), rechts - gesamtB, y + h_0 - 4, gesamtB, p$default(this, 10.5, true));
             break;
           case 1:
             // Inline function 'kotlin.takeIf' call
@@ -62048,24 +62093,24 @@ if (typeof String.prototype.endsWith === 'undefined') {
             var tmp0_iterator_24 = summen.d2().g();
             while (tmp0_iterator_24.h()) {
               var element_24 = tmp0_iterator_24.i();
-              var tmp_52 = sum_7;
+              var tmp_54 = sum_7;
               // Inline function 'de.micha.dienstplan.PlanZeichnung.seite.<anonymous>' call
-              sum_7 = tmp_52 + element_24.u27_1;
+              sum_7 = tmp_54 + element_24.u27_1;
             }
 
-            var this_18 = sum_7;
+            var this_19 = sum_7;
             // Inline function 'kotlin.contracts.contract' call
 
-            var tmp_53;
+            var tmp_55;
             // Inline function 'de.micha.dienstplan.PlanZeichnung.seite.<anonymous>' call
 
-            if (this_18 > 0) {
-              tmp_53 = this_18;
+            if (this_19 > 0) {
+              tmp_55 = this_19;
             } else {
-              tmp_53 = null;
+              tmp_55 = null;
             }
 
-            var tmp22_safe_receiver = tmp_53;
+            var tmp22_safe_receiver = tmp_55;
             if (tmp22_safe_receiver == null)
               null;
             else {
@@ -62090,41 +62135,41 @@ if (typeof String.prototype.endsWith === 'undefined') {
     }
     c.a1e(links, sumY, rechts, y, this.w1x_1);
     c.a1e(links, sumY, links + labelB, y, this.w1x_1);
-    var tmp_54;
+    var tmp_56;
     if (!blatt.equals(Blatt_GFB_getInstance())) {
       // Inline function 'kotlin.math.abs' call
-      tmp_54 = Math.abs(mehrGesamt) > 0.001;
+      tmp_56 = Math.abs(mehrGesamt) > 0.001;
     } else {
-      tmp_54 = false;
+      tmp_56 = false;
     }
-    if (tmp_54) {
+    if (tmp_56) {
       c.c1e('Mehrstunden: ' + seite$mitVorzeichen(mehrGesamt), links, y + 11.0, p$default(this, 8.0, true));
-      var tmp$ret$115;
+      var tmp$ret$116;
       $l$block_11: {
         // Inline function 'kotlin.collections.any' call
-        var this_19 = mehrSpalten.c2();
-        var tmp_55;
-        if (isInterface(this_19, Collection)) {
-          tmp_55 = this_19.l();
+        var this_20 = mehrSpalten.c2();
+        var tmp_57;
+        if (isInterface(this_20, Collection)) {
+          tmp_57 = this_20.l();
         } else {
-          tmp_55 = false;
+          tmp_57 = false;
         }
-        if (tmp_55) {
-          tmp$ret$115 = false;
+        if (tmp_57) {
+          tmp$ret$116 = false;
           break $l$block_11;
         }
-        var tmp0_iterator_25 = this_19.g();
+        var tmp0_iterator_25 = this_20.g();
         while (tmp0_iterator_25.h()) {
           var element_25 = tmp0_iterator_25.i();
           // Inline function 'de.micha.dienstplan.PlanZeichnung.seite.<anonymous>' call
           if (element_25.v1o_1) {
-            tmp$ret$115 = true;
+            tmp$ret$116 = true;
             break $l$block_11;
           }
         }
-        tmp$ret$115 = false;
+        tmp$ret$116 = false;
       }
-      if (tmp$ret$115) {
+      if (tmp$ret$116) {
         c.c1e('Endstufe: ' + seite$mitVorzeichen(mehrEndstufe), links + 130.0, y + 11.0, p$default(this, 8.0, true));
       }
       y = y + 14.0;
@@ -62138,11 +62183,11 @@ if (typeof String.prototype.endsWith === 'undefined') {
       // Inline function 'de.micha.dienstplan.PlanZeichnung.seite.<anonymous>' call
       // Inline function 'kotlin.collections.mapNotNull' call
       // Inline function 'kotlin.collections.mapNotNullTo' call
-      var this_20 = numberRangeToNumber(0, 6);
+      var this_21 = numberRangeToNumber(0, 6);
       var destination_6 = ArrayList_init_$Create$();
       // Inline function 'kotlin.collections.forEach' call
-      var inductionVariable_9 = this_20.c1_1;
-      var last_1 = this_20.d1_1;
+      var inductionVariable_9 = this_21.c1_1;
+      var last_1 = this_21.d1_1;
       if (inductionVariable_9 <= last_1)
         do {
           var element_27 = inductionVariable_9;
@@ -62151,28 +62196,28 @@ if (typeof String.prototype.endsWith === 'undefined') {
           // Inline function 'de.micha.dienstplan.PlanZeichnung.seite.<anonymous>.<anonymous>' call
           var t_2 = element_27;
           var e_0 = woche.b1y(element_26.b1o_1, t_2);
-          var tmp_56;
+          var tmp_58;
           if (e_0.j1y_1 == null) {
-            tmp_56 = null;
+            tmp_58 = null;
           } else {
-            var tmp_57 = substringBefore(element_26.c1o_1, ',');
-            var tmp_58 = take_0(PlanZeichnung_getInstance().j1x_1.k(t_2), 2);
+            var tmp_59 = substringBefore(element_26.c1o_1, ',');
+            var tmp_60 = take_0(PlanZeichnung_getInstance().j1x_1.k(t_2), 2);
             var tmp0_elvis_lhs_0 = e_0.l1y_1;
-            var tmp_59 = tmp_57 + ' ' + tmp_58 + ': ' + (tmp0_elvis_lhs_0 == null ? 'ge\xE4ndert' : tmp0_elvis_lhs_0);
+            var tmp_61 = tmp_59 + ' ' + tmp_60 + ': ' + (tmp0_elvis_lhs_0 == null ? 'ge\xE4ndert' : tmp0_elvis_lhs_0);
             var tmp1_safe_receiver_1 = e_0.k1y_1;
-            var tmp_60;
+            var tmp_62;
             if (tmp1_safe_receiver_1 == null) {
-              tmp_60 = null;
+              tmp_62 = null;
             } else {
               // Inline function 'kotlin.let' call
               // Inline function 'kotlin.contracts.contract' call
               // Inline function 'de.micha.dienstplan.PlanZeichnung.seite.<anonymous>.<anonymous>.<anonymous>' call
-              tmp_60 = ' (' + tmp1_safe_receiver_1.h1v(Companion_instance_35.m1v('dd.MM.')) + (e_0.m1y_1 ? ', abgesprochen' : '') + ')';
+              tmp_62 = ' (' + tmp1_safe_receiver_1.h1v(Companion_instance_35.m1v('dd.MM.')) + (e_0.m1y_1 ? ', abgesprochen' : '') + ')';
             }
-            var tmp2_elvis_lhs = tmp_60;
-            tmp_56 = tmp_59 + (tmp2_elvis_lhs == null ? '' : tmp2_elvis_lhs);
+            var tmp2_elvis_lhs = tmp_62;
+            tmp_58 = tmp_61 + (tmp2_elvis_lhs == null ? '' : tmp2_elvis_lhs);
           }
-          var tmp0_safe_receiver_1 = tmp_56;
+          var tmp0_safe_receiver_1 = tmp_58;
           if (tmp0_safe_receiver_1 == null)
             null;
           else {
@@ -62196,22 +62241,22 @@ if (typeof String.prototype.endsWith === 'undefined') {
     c.b1e(links + 118.0, y + 1, links + 320.0, y + 1, this.u1x_1);
     var ub = this.x2h(y);
     var tmp23_safe_receiver = woche.d1g_1.b2(blatt);
-    var tmp_61;
+    var tmp_63;
     if (tmp23_safe_receiver == null) {
-      tmp_61 = null;
+      tmp_63 = null;
     } else {
       // Inline function 'kotlin.takeIf' call
       // Inline function 'kotlin.contracts.contract' call
-      var tmp_62;
+      var tmp_64;
       // Inline function 'de.micha.dienstplan.PlanZeichnung.seite.<anonymous>' call
       if (!tmp23_safe_receiver.s26()) {
-        tmp_62 = tmp23_safe_receiver;
+        tmp_64 = tmp23_safe_receiver;
       } else {
-        tmp_62 = null;
+        tmp_64 = null;
       }
-      tmp_61 = tmp_62;
+      tmp_63 = tmp_64;
     }
-    var tmp24_safe_receiver = tmp_61;
+    var tmp24_safe_receiver = tmp_63;
     if (tmp24_safe_receiver == null)
       null;
     else {
@@ -62219,13 +62264,13 @@ if (typeof String.prototype.endsWith === 'undefined') {
       // Inline function 'kotlin.contracts.contract' call
       // Inline function 'de.micha.dienstplan.PlanZeichnung.seite.<anonymous>' call
       // Inline function 'kotlin.apply' call
-      var this_21 = new Paint();
+      var this_22 = new Paint();
       // Inline function 'kotlin.contracts.contract' call
       // Inline function 'de.micha.dienstplan.PlanZeichnung.seite.<anonymous>.<anonymous>' call
-      this_21.h1d_1 = PlanZeichnung_getInstance().q1x_1;
-      this_21.j1d_1 = 1.0;
-      this_21.f1d_1 = true;
-      var stift = this_21;
+      this_22.h1d_1 = PlanZeichnung_getInstance().q1x_1;
+      this_22.j1d_1 = 1.0;
+      this_22.f1d_1 = true;
+      var stift = this_22;
       var _iterator__ex2g4s_0 = tmp24_safe_receiver.h2c_1.g();
       while (_iterator__ex2g4s_0.h()) {
         var strich = _iterator__ex2g4s_0.i();
@@ -62236,19 +62281,19 @@ if (typeof String.prototype.endsWith === 'undefined') {
         }
       }
       var tmp0_safe_receiver_2 = tmp24_safe_receiver.i2c_1;
-      var tmp_63;
+      var tmp_65;
       if (tmp0_safe_receiver_2 == null) {
-        tmp_63 = null;
+        tmp_65 = null;
       } else {
         // Inline function 'kotlin.let' call
         // Inline function 'kotlin.contracts.contract' call
-        var tmp_64 = 'am ' + tmp0_safe_receiver_2.h1v(Companion_instance_35.m1v('dd.MM.yyyy'));
-        var tmp_65 = ub.s1d_1 + 6.0;
-        var tmp_66 = y - 2.0;
+        var tmp_66 = 'am ' + tmp0_safe_receiver_2.h1v(Companion_instance_35.m1v('dd.MM.yyyy'));
+        var tmp_67 = ub.s1d_1 + 6.0;
+        var tmp_68 = y - 2.0;
         var tmp0_$this = PlanZeichnung_getInstance();
         var tmp1_color = PlanZeichnung_getInstance().r1x_1;
-        c.c1e(tmp_64, tmp_65, tmp_66, p$default(tmp0_$this, 6.5, VOID, tmp1_color, true));
-        tmp_63 = Unit_instance;
+        c.c1e(tmp_66, tmp_67, tmp_68, p$default(tmp0_$this, 6.5, VOID, tmp1_color, true));
+        tmp_65 = Unit_instance;
       }
     }
     // Inline function 'kotlin.collections.plusAssign' call
@@ -62256,18 +62301,18 @@ if (typeof String.prototype.endsWith === 'undefined') {
     treffer.e(element_28);
     c.c1e('Unterschrift VL:', links + 390.0, y, p$default(this, 9.0));
     c.b1e(links + 468.0, y + 1, rechts - 20.0, y + 1, this.u1x_1);
-    var tmp_67;
-    var tmp$ret$133;
+    var tmp_69;
+    var tmp$ret$134;
     $l$block_13: {
       // Inline function 'kotlin.collections.any' call
-      var tmp_68;
+      var tmp_70;
       if (isInterface(spalten, Collection)) {
-        tmp_68 = spalten.l();
+        tmp_70 = spalten.l();
       } else {
-        tmp_68 = false;
+        tmp_70 = false;
       }
-      if (tmp_68) {
-        tmp$ret$133 = false;
+      if (tmp_70) {
+        tmp$ret$134 = false;
         break $l$block_13;
       }
       var tmp0_iterator_27 = spalten.g();
@@ -62275,29 +62320,29 @@ if (typeof String.prototype.endsWith === 'undefined') {
         var element_29 = tmp0_iterator_27.i();
         // Inline function 'de.micha.dienstplan.PlanZeichnung.seite.<anonymous>' call
         if (element_29.d1w(woche.j1g()) || element_29.d1w(woche.q1y(tage - 1 | 0))) {
-          tmp$ret$133 = true;
+          tmp$ret$134 = true;
           break $l$block_13;
         }
       }
-      tmp$ret$133 = false;
+      tmp$ret$134 = false;
     }
-    if (tmp$ret$133) {
-      tmp_67 = 'Jugendliche (JArbSchG \xA7 11): Pause bei mehr als 4,5 Std. Arbeit mind. 30 Min., bei mehr als 6 Std. mind. 60 Min. (Teile mind. 15 Min.)';
+    if (tmp$ret$134) {
+      tmp_69 = 'Jugendliche (JArbSchG \xA7 11): Pause bei mehr als 4,5 Std. Arbeit mind. 30 Min., bei mehr als 6 Std. mind. 60 Min. (Teile mind. 15 Min.)';
     } else {
-      tmp_67 = null;
+      tmp_69 = null;
     }
-    var jugend = tmp_67;
-    var tmp_69 = joinToString_0(listOfNotNull([jugend, 'Am Namen rechts oben: | = freier Samstag im Monat (vorbei) \xB7 \u2022 = geplanter freier Samstag (frei, U, K, FT, SU, Wunsch)']), '   \xB7   ');
-    var tmp_70 = 595.0 - 21.0;
+    var jugend = tmp_69;
+    var tmp_71 = joinToString_0(listOfNotNull([jugend, 'Am Namen rechts oben: | = freier Samstag im Monat (vorbei) \xB7 \u2022 = geplanter freier Samstag (frei, U, K, FT, SU, Wunsch)']), '   \xB7   ');
+    var tmp_72 = 595.0 - 21.0;
     var tmp25_color = Color_getInstance().q1c_1;
-    c.c1e(tmp_69, links, tmp_70, p$default(this, 5.5, VOID, tmp25_color, true));
-    var tmp_71 = 595.0 - 14.0;
+    c.c1e(tmp_71, links, tmp_72, p$default(this, 5.5, VOID, tmp25_color, true));
+    var tmp_73 = 595.0 - 14.0;
     var tmp26_color = Color_getInstance().q1c_1;
-    c.c1e('U gr\xFCn \xB7 K rot \xB7 Sonn-/Feiertag gelb \xB7 V/HV orange \xB7 / frei (Strich, ggf. Wunsch/Termin) \xB7 BR t\xFCrkis (schraffiert = BR in der Filiale) \xB7 X = andere Filiale \xB7 E = Endstufe (am Namen) \xB7 \u2605 = Wunsch des Mitarbeiters \xB7 Sp\xE4t/Nacht nur Kennzeichnung', links, tmp_71, p$default(this, 5.5, VOID, tmp26_color, true));
-    var tmp_72 = 'umkreist = P, BR, IV Inventurvorb., FG Freigabe VL/Zentrale, MHD (bis 4 Std. im Monat), Azubi \u2013 nicht in \u201ETag gesamt\u201C' + (mitAndern ? ' \xB7 \u201ETag gesamt\u201C inkl. Aushilfen' : '') + ' \xB7 Mehrarbeit rot umkreist = \xFCber 30 % / 40 Std., beim BR anmelden';
-    var tmp_73 = 595.0 - 7.0;
+    c.c1e('U gr\xFCn \xB7 K rot \xB7 Sonn-/Feiertag gelb \xB7 V/HV orange \xB7 / frei (Strich, ggf. Wunsch/Termin) \xB7 BR t\xFCrkis (schraffiert = BR in der Filiale) \xB7 X = andere Filiale \xB7 E = Endstufe (am Namen) \xB7 \u2605 = Wunsch des Mitarbeiters \xB7 Sp\xE4t/Nacht nur Kennzeichnung', links, tmp_73, p$default(this, 5.5, VOID, tmp26_color, true));
+    var tmp_74 = 'umkreist = P, BR, IV Inventurvorb., FG Freigabe VL/Zentrale, MHD (bis 4 Std. im Monat), Azubi \u2013 nicht in \u201ETag gesamt\u201C' + (mitAndern ? ' \xB7 \u201ETag gesamt\u201C inkl. Aushilfen' : '') + ' \xB7 Mehrarbeit rot umkreist = \xFCber 30 % / 40 Std., beim BR anmelden';
+    var tmp_75 = 595.0 - 7.0;
     var tmp27_color = Color_getInstance().q1c_1;
-    c.c1e(tmp_72, links, tmp_73, p$default(this, 5.5, VOID, tmp27_color, true));
+    c.c1e(tmp_74, links, tmp_75, p$default(this, 5.5, VOID, tmp27_color, true));
     return treffer;
   };
   protoOf(PlanZeichnung).x1x = function (c, daten, wocheEingetragen, blatt, rahmen, intern, heute, $super) {
