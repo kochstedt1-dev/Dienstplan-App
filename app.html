@@ -803,12 +803,6 @@ if (typeof Math.clz32 === 'undefined') {
     };
   }(Math.log, Math.LN2);
 }
-if (typeof String.prototype.startsWith === 'undefined') {
-  Object.defineProperty(String.prototype, 'startsWith', {value: function (searchString, position) {
-    position = position || 0;
-    return this.lastIndexOf(searchString, position) === position;
-  }});
-}
 if (typeof String.prototype.endsWith === 'undefined') {
   Object.defineProperty(String.prototype, 'endsWith', {value: function (searchString, position) {
     var subjectString = this.toString();
@@ -818,6 +812,12 @@ if (typeof String.prototype.endsWith === 'undefined') {
     position -= searchString.length;
     var lastIndex = subjectString.indexOf(searchString, position);
     return lastIndex !== -1 && lastIndex === position;
+  }});
+}
+if (typeof String.prototype.startsWith === 'undefined') {
+  Object.defineProperty(String.prototype, 'startsWith', {value: function (searchString, position) {
+    position = position || 0;
+    return this.lastIndexOf(searchString, position) === position;
   }});
 }
 //endregion
@@ -60441,8 +60441,9 @@ if (typeof String.prototype.endsWith === 'undefined') {
     Treffer_0.call(this, r);
     this.y1z_1 = tag;
   }
-  function Unterschrift_0(r) {
+  function Unterschrift_0(r, feld) {
     Treffer_0.call(this, r);
+    this.b2i_1 = feld;
   }
   function Treffer_0(r) {
     this.w1z_1 = r;
@@ -60864,10 +60865,10 @@ if (typeof String.prototype.endsWith === 'undefined') {
     this_2.f1d_1 = true;
     tmp_1.w1x_1 = this_2;
   }
-  protoOf(PlanZeichnung).a2i = function (linieY) {
+  protoOf(PlanZeichnung).c2i = function (linieY) {
     return new RectF(18.0 + 120.0, linieY - 27.0, 18.0 + 120.0 + 112.0, linieY + 1.0);
   };
-  protoOf(PlanZeichnung).b2i = function (c, daten, wocheEingetragen, blatt, rahmen, intern, heute) {
+  protoOf(PlanZeichnung).d2i = function (c, daten, wocheEingetragen, blatt, rahmen, intern, heute) {
     // Inline function 'kotlin.collections.mutableListOf' call
     var treffer = ArrayList_init_$Create$();
     var woche = Rechnung_getInstance().q2d(daten, wocheEingetragen);
@@ -62169,7 +62170,7 @@ if (typeof String.prototype.endsWith === 'undefined') {
     y = y + 30.0;
     c.c1e('Unterschrift ML:', links + 40.0, y, p$default(this, 9.0));
     c.b1e(links + 118.0, y + 1, links + 320.0, y + 1, this.u1x_1);
-    var ub = this.a2i(y);
+    var ub = this.c2i(y);
     var tmp23_safe_receiver = woche.d1g_1.b2(blatt);
     var tmp_63;
     if (tmp23_safe_receiver == null) {
@@ -62227,7 +62228,7 @@ if (typeof String.prototype.endsWith === 'undefined') {
       }
     }
     // Inline function 'kotlin.collections.plusAssign' call
-    var element_28 = new Unterschrift_0(new RectF(links + 40.0, ub.r1d_1 - 4.0, links + 320.0, y + 6.0));
+    var element_28 = new Unterschrift_0(new RectF(links + 40.0, ub.r1d_1 - 4.0, links + 320.0, y + 6.0), ub);
     treffer.e(element_28);
     c.c1e('Unterschrift VL:', links + 390.0, y, p$default(this, 9.0));
     c.b1e(links + 468.0, y + 1, rechts - 20.0, y + 1, this.u1x_1);
@@ -62279,7 +62280,7 @@ if (typeof String.prototype.endsWith === 'undefined') {
     rahmen = rahmen === VOID ? emptyMap() : rahmen;
     intern = intern === VOID ? true : intern;
     heute = heute === VOID ? Companion_getInstance_32().i1f() : heute;
-    return $super === VOID ? this.b2i(c, daten, wocheEingetragen, blatt, rahmen, intern, heute) : $super.b2i.call(this, c, daten, wocheEingetragen, blatt, rahmen, intern, heute);
+    return $super === VOID ? this.d2i(c, daten, wocheEingetragen, blatt, rahmen, intern, heute) : $super.d2i.call(this, c, daten, wocheEingetragen, blatt, rahmen, intern, heute);
   };
   var PlanZeichnung_instance;
   function PlanZeichnung_getInstance() {
