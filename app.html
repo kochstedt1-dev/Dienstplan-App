@@ -1265,9 +1265,9 @@ if (typeof String.prototype.startsWith === 'undefined') {
   initMetadataForClass(JsonElement, 'JsonElement');
   initMetadataForCompanion(Companion_25);
   initMetadataForClass(JsonObject, 'JsonObject', VOID, JsonElement, [JsonElement, KtMap]);
+  initMetadataForCompanion(Companion_26);
   initMetadataForClass(JsonPrimitive, 'JsonPrimitive', VOID, JsonElement);
   initMetadataForObject(JsonNull, 'JsonNull', VOID, JsonPrimitive);
-  initMetadataForCompanion(Companion_26);
   initMetadataForClass(JsonLiteral, 'JsonLiteral', VOID, JsonPrimitive);
   initMetadataForCompanion(Companion_27);
   initMetadataForClass(JsonArray, 'JsonArray', VOID, JsonElement, [JsonElement, KtList]);
@@ -18713,20 +18713,6 @@ if (typeof String.prototype.startsWith === 'undefined') {
   protoOf(JsonObject).d2 = function () {
     return this.b14_1.d2();
   };
-  function JsonNull() {
-    JsonNull_instance = this;
-    JsonPrimitive.call(this);
-    this.d14_1 = 'null';
-  }
-  protoOf(JsonNull).e14 = function () {
-    return this.d14_1;
-  };
-  var JsonNull_instance;
-  function JsonNull_getInstance() {
-    if (JsonNull_instance == null)
-      new JsonNull();
-    return JsonNull_instance;
-  }
   function Companion_26() {
   }
   var Companion_instance_26;
@@ -18737,8 +18723,22 @@ if (typeof String.prototype.startsWith === 'undefined') {
     JsonElement.call(this);
   }
   protoOf(JsonPrimitive).toString = function () {
-    return this.e14();
+    return this.d14();
   };
+  function JsonNull() {
+    JsonNull_instance = this;
+    JsonPrimitive.call(this);
+    this.e14_1 = 'null';
+  }
+  protoOf(JsonNull).d14 = function () {
+    return this.e14_1;
+  };
+  var JsonNull_instance;
+  function JsonNull_getInstance() {
+    if (JsonNull_instance == null)
+      new JsonNull();
+    return JsonNull_instance;
+  }
   function JsonPrimitive_0(value) {
     _init_properties_JsonElement_kt__7cbdc2();
     if (value == null)
@@ -18763,7 +18763,7 @@ if (typeof String.prototype.startsWith === 'undefined') {
       }
     }
   }
-  protoOf(JsonLiteral).e14 = function () {
+  protoOf(JsonLiteral).d14 = function () {
     return this.h14_1;
   };
   protoOf(JsonLiteral).toString = function () {
@@ -18858,7 +18858,7 @@ if (typeof String.prototype.startsWith === 'undefined') {
   };
   function get_booleanOrNull(_this__u8e3s4) {
     _init_properties_JsonElement_kt__7cbdc2();
-    return toBooleanStrictOrNull(_this__u8e3s4.e14());
+    return toBooleanStrictOrNull(_this__u8e3s4.d14());
   }
   function get_int(_this__u8e3s4) {
     _init_properties_JsonElement_kt__7cbdc2();
@@ -18866,7 +18866,7 @@ if (typeof String.prototype.startsWith === 'undefined') {
     var tmp;
     try {
       // Inline function 'kotlinx.serialization.json.<get-int>.<anonymous>' call
-      tmp = (new StringJsonLexer(_this__u8e3s4.e14())).m14();
+      tmp = (new StringJsonLexer(_this__u8e3s4.d14())).m14();
     } catch ($p) {
       var tmp_0;
       if ($p instanceof JsonDecodingException) {
@@ -18880,7 +18880,7 @@ if (typeof String.prototype.startsWith === 'undefined') {
     // Inline function 'kotlin.ranges.contains' call
     var this_0 = numberRangeToNumber(-2147483648, 2147483647);
     if (!contains_7(isInterface(this_0, ClosedRange) ? this_0 : THROW_CCE(), result))
-      throw NumberFormatException_init_$Create$_0(_this__u8e3s4.e14() + ' is not an Int');
+      throw NumberFormatException_init_$Create$_0(_this__u8e3s4.d14() + ' is not an Int');
     return result.h1();
   }
   function get_long(_this__u8e3s4) {
@@ -18889,7 +18889,7 @@ if (typeof String.prototype.startsWith === 'undefined') {
     var tmp;
     try {
       // Inline function 'kotlinx.serialization.json.<get-long>.<anonymous>' call
-      tmp = (new StringJsonLexer(_this__u8e3s4.e14())).m14();
+      tmp = (new StringJsonLexer(_this__u8e3s4.d14())).m14();
     } catch ($p) {
       var tmp_0;
       if ($p instanceof JsonDecodingException) {
@@ -18904,14 +18904,14 @@ if (typeof String.prototype.startsWith === 'undefined') {
   function get_float(_this__u8e3s4) {
     _init_properties_JsonElement_kt__7cbdc2();
     // Inline function 'kotlin.text.toFloat' call
-    var this_0 = _this__u8e3s4.e14();
+    var this_0 = _this__u8e3s4.d14();
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
     return toDouble(this_0);
   }
   function get_double(_this__u8e3s4) {
     _init_properties_JsonElement_kt__7cbdc2();
-    return toDouble(_this__u8e3s4.e14());
+    return toDouble(_this__u8e3s4.d14());
   }
   function get_contentOrNull(_this__u8e3s4) {
     _init_properties_JsonElement_kt__7cbdc2();
@@ -18919,7 +18919,7 @@ if (typeof String.prototype.startsWith === 'undefined') {
     if (_this__u8e3s4 instanceof JsonNull) {
       tmp = null;
     } else {
-      tmp = _this__u8e3s4.e14();
+      tmp = _this__u8e3s4.d14();
     }
     return tmp;
   }
@@ -21157,7 +21157,7 @@ if (typeof String.prototype.startsWith === 'undefined') {
       var tmp$ret$0 = this.n19(tag);
       throw JsonDecodingException_0(-1, 'Expected ' + tmp_0 + ', but had ' + tmp_1 + ' as the serialized body of ' + serialName + ' at element: ' + tmp$ret$0, toString_1(value));
     }
-    return getJsonNameIndexOrThrow(enumDescriptor, tmp, value.e14());
+    return getJsonNameIndexOrThrow(enumDescriptor, tmp, value.d14());
   };
   protoOf(AbstractJsonTreeDecoder).r10 = function (tag, enumDescriptor) {
     return this.q19((!(tag == null) ? typeof tag === 'string' : false) ? tag : THROW_CCE(), enumDescriptor);
@@ -21474,7 +21474,7 @@ if (typeof String.prototype.startsWith === 'undefined') {
       var literal = value;
       try {
         // Inline function 'kotlinx.serialization.json.internal.AbstractJsonTreeDecoder.decodeTaggedChar.<anonymous>' call
-        var tmp0_elvis_lhs = new Char(single_2(literal.e14()));
+        var tmp0_elvis_lhs = new Char(single_2(literal.d14()));
         var tmp_1;
         if (tmp0_elvis_lhs == null) {
           unparsedPrimitive(this, literal, 'char', tag);
@@ -21535,7 +21535,7 @@ if (typeof String.prototype.startsWith === 'undefined') {
         var tmp$ret$0 = this.n19(tag);
         throw JsonDecodingException_0(-1, 'Expected ' + tmp_1 + ', but had ' + tmp_2 + ' as the serialized body of ' + serialName + ' at element: ' + tmp$ret$0, toString_1(value));
       }
-      var lexer = StringJsonLexer_0(tmp_0, value.e14());
+      var lexer = StringJsonLexer_0(tmp_0, value.d14());
       tmp = new JsonDecoderForUnsignedTypes(lexer, this.w18());
     } else {
       tmp = protoOf(NamedValueDecoder).s10.call(this, tag, inlineDescriptor);
